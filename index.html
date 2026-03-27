@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UAEMex - Arquitectura de Computadoras</title>
+    <style>
+        :root {
+            --uaem-verde: #004a2e; 
+            --uaem-oro: #b38e5d;   
+            --uaem-verde-claro: #00633d;
+            --bg-sutil: #f0f2f1;
+        }
+
+        /* RESET Y PANTALLA COMPLETA */
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-sutil);
+        }
+
+        /* DISEÑO DE FRANJAS DE FONDO PARA NO VERSE VACÍO */
+        .container {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            box-sizing: border-box;
+            position: relative;
+            /* Franja superior decorativa */
+            border-top: 15px solid var(--uaem-verde);
+            background: linear-gradient(180deg, rgba(179,142,93,0.1) 0%, rgba(255,255,255,1) 15%);
+        }
+
+        /* Franja inferior decorativa */
+        .container::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 40px;
+            background-color: var(--uaem-verde);
+            border-top: 5px solid var(--uaem-oro);
+            z-index: 5;
+        }
+
+        /* --- Vistas --- */
+        .view { 
+            display: none; 
+            flex: 1; 
+            width: 100%;
+            z-index: 10;
+            animation: fadeIn 0.4s ease;
+            padding-bottom: 40px; /* Espacio para la franja inferior */
+        }
+        
+        .view.active { 
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            justify-content: center;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        /* PORTADA */
+        .logo-uaem { 
+            max-width: 320px; 
+            height: auto; 
+            margin-bottom: 20px;
+            filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1));
+        }
+        
+        .equipo-box {
+            background: rgba(255, 255, 255, 0.95);
+            border-left: 10px solid var(--uaem-verde);
+            border-right: 2px solid var(--uaem-oro);
+            padding: 35px;
+            text-align: left;
+            margin: 20px auto;
+            width: 85%;
+            max-width: 800px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            border-radius: 4px;
+        }
+
+        h1 { color: var(--uaem-verde); font-size: 2.8em; text-transform: uppercase; letter-spacing: 1px; margin: 10px 0; }
+        h2 { color: var(--uaem-verde); font-size: 2em; margin-bottom: 20px; }
+
+        /* BOTONES INSTITUCIONALES */
+        .btn-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            width: 90%;
+            max-width: 1100px;
+            margin: 30px 0;
+        }
+
+        button {
+            background: linear-gradient(135deg, var(--uaem-verde) 0%, var(--uaem-verde-claro) 100%);
+            color: white;
+            border: 3px solid var(--uaem-oro);
+            padding: 25px;
+            font-size: 1.3em;
+            font-weight: bold;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+        }
+
+        button:hover {
+            background: var(--uaem-oro);
+            color: var(--uaem-verde);
+            transform: translateY(-5px);
+            box-shadow: 0 12px 20px rgba(0,0,0,0.3);
+        }
+
+        .btn-back { 
+            background: #333; 
+            border: 1px solid #555; 
+            padding: 12px 40px; 
+            font-size: 1em;
+            margin-bottom: 20px;
+        }
+
+        /* VISOR PANTALLA COMPLETA */
+        .content-frame-wrapper {
+            flex: 1;
+            width: 100%;
+            border: none;
+            background: white;
+            margin-bottom: 0;
+        }
+
+        iframe { width: 100%; height: 100%; border: none; }
+
+        .top-bar-visor {
+            background-color: var(--uaem-verde);
+            width: 100%;
+            padding: 15px;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            border-bottom: 4px solid var(--uaem-oro);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <section id="inicio" class="view active">
+        <img src="uaemexlogo.png" alt="Logo UAEMex" class="logo-uaem">
+        <h1>Arquitectura de Computadoras</h1>
+        <div class="equipo-box">
+            <h2 style="border-bottom: 3px solid var(--uaem-oro); padding-bottom: 10px; margin-top: 0;">Datos del Proyecto</h2>
+            <p style="font-size: 1.2em;"><strong>Equipo:</strong> 5</p>
+            <p style="font-size: 1.2em;"><strong>Grupo:</strong> ICO 29 (Cuarto Semestre)</p>
+            <p style="font-size: 1.2em;"><strong>Docente:</strong> DR. EN C. RN I. E. Everardo Efrén Granda Gutiérrez</p>
+            <hr style="border: 0; border-top: 1px solid #ddd; margin: 20px 0;">
+            <p><strong>Integrantes:</strong></p>
+            <ul style="font-size: 1.1em; list-style-type: square;">
+                <li>Luis Arturo Nicolás Bernal</li>
+                <li>José Armando Olivares Morales</li>
+                <li>Brian Yáñez Navarrete</li>
+            </ul>
+        </div>
+        <button onclick="navigate('menu-unidades')" style="width: 350px;">INGRESAR AL SISTEMA</button>
+    </section>
+
+    <section id="menu-unidades" class="view">
+        <h1 style="text-shadow: 2px 2px 4px rgba(0,0,0,0.1);">Unidades de Aprendizaje</h1>
+        <div class="btn-group">
+            <button onclick="showTemas(1)">UNIDAD 1</button>
+            <button onclick="showTemas(2)">UNIDAD 2</button>
+            <button onclick="showTemas(6)">UNIDAD 6</button>
+        </div>
+        <button class="btn-back" onclick="navigate('inicio')">Regresar a Inicio</button>
+    </section>
+
+    <section id="menu-temas" class="view">
+        <h1 id="titulo-unidad">Temas Seleccionados</h1>
+        <div id="lista-temas" class="btn-group"></div>
+        <button class="btn-back" onclick="navigate('menu-unidades')">Volver a Unidades</button>
+    </section>
+
+    <section id="contenido-final" class="view">
+        <div class="top-bar-visor">
+            <span id="titulo-tema-display" style="color: white; font-weight: bold; font-size: 1.2em;">Visualizando Contenido</span>
+            <button class="btn-back" style="margin: 0; background: var(--uaem-oro); color: var(--uaem-verde); font-weight: bold;" onclick="navigate('menu-temas')">CERRAR TEMA</button>
+        </div>
+        <div class="content-frame-wrapper">
+            <iframe id="visor-html" src=""></iframe>
+        </div>
+    </section>
+
+</div>
+
+<script>
+    const data = {
+        1: {
+            titulo: "Unidad 1: Fundamentos de Sistemas",
+            archivo: "unidad1.html",
+            temas: [
+                { n: "1.1 Introducción", id: "tema1-1" },
+                { n: "1.2 Estructura Básica", id: "tema1-2" },
+                { n: "1.3 Tipos de Computadoras", id: "tema1-3" },
+                { n: "1.4 Sistemas Numéricos", id: "tema1-4" },
+                { n: "1.5 Conversión", id: "tema1-5" }
+            ]
+        },
+        2: {
+            titulo: "Unidad 2: Aritmética para Computadoras",
+            archivo: "unidad2.html",
+            temas: [
+                { n: "2.1 y 2.2 Operaciones/Compuertas", id: "tema2-1" },
+                { n: "2.3 Lenguajes HDL", id: "tema2-2" },
+                { n: "2.3 (bis) Complemento a 2", id: "tema2-3" },
+                { n: "2.4 Unidad ALU", id: "tema2-4" },
+                { n: "2.5 Punto Fijo vs Flotante", id: "tema2-5" }
+            ]
+        },
+        6: {
+            titulo: "Unidad 6: Arquitectura y Componentes",
+            archivo: "unidad6.html",
+            temas: [
+                { n: "6.1 Tarjeta Madre", id: "tema6-1" },
+                { n: "6.2 Jerarquía de Memoria", id: "tema6-2" },
+                { n: "6.3 Tecnologías de Memorias", id: "tema6-3" },
+                { n: "6.4 Puertos E/S", id: "tema6-4" },
+                { n: "6.5 Periféricos", id: "tema6-5" },
+                { n: "6.6 Energía y Protección", id: "tema6-6" }
+            ]
+        }
+    };
+
+    function navigate(id) {
+        document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
+    }
+
+    function showTemas(u) {
+        const lista = document.getElementById('lista-temas');
+        document.getElementById('titulo-unidad').innerText = data[u].titulo;
+        lista.innerHTML = '';
+
+        data[u].temas.forEach((tema) => {
+            const btn = document.createElement('button');
+            btn.innerText = tema.n;
+            btn.onclick = () => {
+                const iframe = document.getElementById('visor-html');
+                const destino = data[u].archivo + "#" + tema.id;
+                
+                if (iframe.src.includes(data[u].archivo)) {
+                    iframe.contentWindow.location.replace(destino);
+                } else {
+                    iframe.src = destino;
+                }
+                
+                document.getElementById('titulo-tema-display').innerText = tema.n;
+                navigate('contenido-final');
+            };
+            lista.appendChild(btn);
+        });
+        navigate('menu-temas');
+    }
+</script>
+
+</body>
+</html>
